@@ -2,16 +2,27 @@
 Two SRX firewalls running OSPF, with three isolated lab segments behind the primary box.
 
 ## Topology
-ISP (10.0.0.0/24)
-│
-SRX345 (10.0.0.1)
-├── ge-0/0/1 → 192.168.1.0/24 (VLAN 1)
-├── ge-0/0/2 → 192.168.2.0/24 (VLAN 2)
-├── ge-0/0/3 → 192.168.3.0/24 (VLAN 3)
-└── ge-0/0/0 → 10.255.0.0/30 ── SRX320 (10.255.0.2)
-├── ge-0/0/1 → irb.0 → 10.10.2.0/24 (VLAN 2)
-└── ge-0/0/2 → irb.1 → 10.10.3.0/24 (VLAN 3)
+```mermaid
+graph TD
+    ISP["ISP<br>10.0.0.0/24"]
+    SRX345["SRX345<br>10.0.0.1"]
+    V1["192.168.1.0/24<br>(VLAN 1)"]
+    V2["192.168.2.0/24<br>(VLAN 2)"]
+    V3["192.168.3.0/24<br>(VLAN 3)"]
+    P2P["10.255.0.0/30"]
+    SRX320["SRX320<br>10.255.0.2"]
+    V2B["10.10.2.0/24<br>(VLAN 2)"]
+    V3B["10.10.3.0/24<br>(VLAN 3)"]
 
+    ISP --> SRX345
+    SRX345 -->|"ge-0/0/1"| V1
+    SRX345 -->|"ge-0/0/2"| V2
+    SRX345 -->|"ge-0/0/3"| V3
+    SRX345 -->|"ge-0/0/0"| P2P
+    P2P -->|"ge-0/0/0"| SRX320
+    SRX320 -->|"ge-0/0/1 · irb.0"| V2B
+    SRX320 -->|"ge-0/0/2 · irb.1"| V3B
+```
 
 > **Note:** All IPs in this repo are illustrative. The 192.168.x.x subnets are RFC 1918 and safe to show as-is. ISP and cross-device addresses are anonymized.
 
