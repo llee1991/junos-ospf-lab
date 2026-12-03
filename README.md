@@ -1,5 +1,12 @@
 # junos-ospf-lab
-Two SRX firewalls running OSPF, with three isolated lab segments behind the primary box.
+A two-firewall Junos lab built around OSPF inter-box routing, with isolated
+lab segments behind each unit. The primary SRX345 handles ISP uplink, NAT,
+and three routed lab VLANs with per-port input filters restricting traffic
+to a known set of hosts. The secondary SRX320 extends the topology with two
+additional VLAN segments bridged via IRB. Security policies enforce
+least-privilege access: the management PC gets only RDP and HTTP/HTTPS to
+specific targets, while the SRX boxes themselves retain full SSH/ping
+reachability for administration.
 
 ## Topology
 <img width="600" height="280" alt="SRX OSPF VLAN Network Architecture-2026-12-03-214402" src="https://github.com/user-attachments/assets/f9c3edb1-a82b-45b4-bdb0-ced4c67f7ddc" />
