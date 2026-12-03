@@ -5,8 +5,13 @@ Two SRX firewalls running OSPF, with three isolated lab segments behind the prim
 ```mermaid
 graph TD
     ISP["ISP<br>10.0.0.0/24"]
-    SRX345["SRX345<br>10.0.0.1"]
-    SRX320["SRX320<br>10.255.0.2/30"]
+
+    subgraph routers [" "]
+        direction LR
+        SRX345["SRX345<br>10.0.0.1"]
+        SRX320["SRX320<br>10.255.0.2/30"]
+    end
+
     V1["192.168.1.0/24<br>Device w/ Default IP<br>(VLAN 1)"]
     V2["192.168.2.0/24<br>Pi 3B+<br>(VLAN 2)"]
     V3["192.168.3.0/24<br>Pi 4B+<br>(VLAN 3)"]
@@ -19,7 +24,7 @@ graph TD
     SRX345 -->|"ge-0/0/2"| V2
     SRX345 -->|"ge-0/0/3"| V3
     SRX320 -->|"ge-0/0/1 · irb.0"| V2B
-    SRX320 -->|"ge-0/0/2 · irb.1"| V3B   
+    SRX320 -->|"ge-0/0/2 · irb.1"| V3B     
 ```
 
 > **Note:** All IPs in this repo are illustrative. The 192.168.x.x subnets are RFC 1918 and safe to show as-is. ISP and cross-device addresses are anonymized.
