@@ -22,16 +22,16 @@ Two SRX firewalls running OSPF, with three isolated lab segments behind the prim
 | VLAN 2 | 192.168.2.1 | 192.168.2.0/24 | .2 – .10 | SRX345 ge-0/0/2 |
 | VLAN 3 | 192.168.3.1 | 192.168.3.0/24 | .2 – .10 | SRX345 ge-0/0/3 |
 | VLAN 2 (320) | 10.10.2.1 | 10.10.2.0/24 | .2 – .10 | SRX320 irb.0 |
-| VLAN 3 (320) | 10.10.3.1 | 10.10.3.0/24 | .2 – .10 | SRX320 irb.1 |
+| VLAN 3 (320) | 10.10.3.1 | 10.10.3.0/24 | .2 – .10 | SRX320 irb.1 |   
 
 ## Features
 
 - OSPF area 0 between both SRX units
-- Per-port input filters (only .2–.10 + DHCP permitted per segment)
+- Per-port input filters on SRX345 lab ports (only .2–.10 + DHCP permitted)
 - Least-privilege security policies:
   - Management PC: RDP to one Pi, HTTP/HTTPS to one device only
   - SRX boxes: full SSH/ping to all lab devices
-- DHCP on all lab segments (range .2–.10)
+- DHCP on all lab segments (range .2–.10)   
 
 ## Files
 
