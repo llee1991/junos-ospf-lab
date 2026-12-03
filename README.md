@@ -1,2 +1,54 @@
 # junos-ospf-lab
 Two SRX firewalls running OSPF, with three isolated lab segments behind the primary box.
+
+## Topology
+ISP (10.0.0.0/24)
+│
+SRX345 (10.0.0.1)
+├── ge-0/0/1 → 192.168.1.0/24 (VLAN 1)
+├── ge-0/0/2 → 192.168.2.0/24 (VLAN 2)
+├── ge-0/0/3 → 192.168.3.0/24 (VLAN 3)
+└── ge-0/0/0 → 10.255.0.0/30 ── SRX320 (10.255.0.2)
+├── ge-0/0/1 → irb.0 → 10.10.2.0/24 (VLAN 2)
+└── ge-0/0/2 → irb.1 → 10.10.3.0/24 (VLAN 3)
+
+
+> **Note:** All IPs in this repo are illustrative. The 192.168.x.x subnets are RFC 1918 and safe to show as-is. ISP and cross-device addresses are anonymized.
+
+## Devices
+
+| Host | Role | Interfaces |
+|------|------|------------|
+| SRX345 | Primary router — DHCP, security policies, OSPF | ISP uplink, 3× lab ports, OSPF link |
+| SRX320 | Secondary router — OSPF peer, VLAN gateway | OSPF link, 2× VLAN ports (via IRB) |
+
+## Lab Segments
+
+| Segment | Gateway | Subnet | DHCP Range | Behind |
+|---------|---------|--------|------------|--------|
+| VLAN 1 | 192.168.1.1 | 192.168.1.0/24 | .2 – .10 | SRX345 ge-0/0/1 |
+| VLAN 2 | 192.168.2.1 | 192.168.2.0/24 | .2 – .10 | SRX345 ge-0/0/2 |
+| VLAN 3 | 192.168.3.1 | 192.168.3.0/24 | .2 – .10 | SRX345 ge-0/0/3 |
+| VLAN 2 (320) | 10.10.2.1 | 10.10.2.0/24 | .2 – .10 | SRX320 irb.0 |
+| VLAN 3 (320) | 10.10.3.1 | 10.10.3.0/24 | .2 – .10 | SRX320 irb.1 |
+
+## Features
+
+- OSPF area 0 between both SRX units
+- Per-port input filters (only .2–.10 + DHCP permitted per segment)
+- Least-privilege security policies:
+  - Management PC: RDP to one Pi, HTTP/HTTPS to one device only
+  - SRX boxes: full SSH/ping to all lab devices
+- DHCP on all lab segments (range .2–.10)
+
+## Files
+
+- `srx345/srx345.conf` — full config (passwords redacted)
+- `srx320/srx320.conf` — full config (passwords redacted)
+- `pc/routes.txt` — static routes on the management PC
+
+## Requirements
+
+- 2× Juniper SRX (345 + 320) running Junos 24.4R2+
+- 4× Raspberry Pi (or equivalent) as lab endpoints
+- 1× management PC on the ISP uplink   
