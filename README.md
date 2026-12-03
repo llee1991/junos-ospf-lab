@@ -7,16 +7,12 @@ Two SRX firewalls running OSPF, with three isolated lab segments behind the prim
 flowchart TB
     ISP["ISP<br>10.0.0.0/24"] --> SRX345["SRX345<br>10.255.0.1/30"]
     ISP ~~~ SRX320["SRX320<br>10.255.0.2/30"]
-    SRX345 <-- "10.255.0.0/30 (OSPF)" --> SRX320
-    SRX345 -- "ge-0/0/1" --> V1["192.168.1.0/24<br>GW: .1 <br> DHCP: .2 – .10<br>(VLAN 1)"]
-    SRX345 -- "ge-0/0/2" --> V2["192.168.2.0/24<br>GW: .1 <br> DHCP: .2 – .10<br>(VLAN 2)"]
-    SRX345 -- "ge-0/0/3" --> V3["192.168.3.0/24<br>GW: .1 <br> DHCP: .2 – .10<br>(VLAN 3)"]
-    SRX320 -- "ge-0/0/2 · irb.1" --> V3B["10.10.3.0/24<br>GW: .1 <br> DHCP: .2 – .10<br>(VLAN 3)"]
-    SRX320 -- "ge-0/0/1 · irb.0" --> V2B["10.10.2.0/24<br>GW: .1 <br> DHCP: .2 – .10<br>(VLAN 2)"]
-    n1[ ]
-
-    n1@{ shape: rounded}
-    style n1 fill:transparent,stroke-width:4px,stroke-dasharray: 5,stroke:#2962FF
+    SRX345 ---|"10.255.0.0/30 (OSPF)"| SRX320
+    SRX345 -- "ge-0/0/1" --> V1["192.168.1.0/24<br>GW: .1<br>DHCP: .2 – .10<br>(VLAN 1)"]
+    SRX345 -- "ge-0/0/2" --> V2["192.168.2.0/24<br>GW: .1<br>DHCP: .2 – .10<br>(VLAN 2)"]
+    SRX345 -- "ge-0/0/3" --> V3["192.168.3.0/24<br>GW: .1<br>DHCP: .2 – .10<br>(VLAN 3)"]
+    SRX320 -- "ge-0/0/2 · irb.1" --> V3B["10.10.3.0/24<br>GW: .1<br>DHCP: .2 – .10<br>(VLAN 3)"]
+    SRX320 -- "ge-0/0/1 · irb.0" --> V2B["10.10.2.0/24<br>GW: .1<br>DHCP: .2 – .10<br>(VLAN 2)"]   
   
 ```
 
