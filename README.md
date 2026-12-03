@@ -44,3 +44,9 @@ Two SRX firewalls running OSPF, with three isolated lab segments behind the prim
 - 2× Juniper SRX (345 + 320) running Junos 24.4R2+
 - 4× Raspberry Pi (or equivalent) as lab endpoints
 - 1× management PC on the ISP uplink   
+
+## Additional Setup
+- Run in an elevated PowerShell or CMD. The -p flag makes it persistent across reboots.
+   - Required command to allow PC access to device(s) (anonymized):
+   - HTTPS: route add 192.168.1.0 mask 255.255.255.0 10.0.0.1 -p
+   - RDP: route add 192.168.3.0 mask 255.255.255.0 10.0.0.1 -p   
