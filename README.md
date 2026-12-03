@@ -4,6 +4,10 @@ Two SRX firewalls running OSPF, with three isolated lab segments behind the prim
 ## Topology
 ```mermaid
 
+---
+config:
+  layout: fixed
+---
 flowchart TB
     ISP["ISP<br>10.0.0.0/24"] --> SRX345["SRX345<br>10.255.0.1/30"]
     ISP ~~~ SRX320["SRX320<br>10.255.0.2/30"]
@@ -17,7 +21,7 @@ flowchart TB
 
     n1@{ shape: rounded}
     style n1 fill:transparent,stroke-width:4px,stroke-dasharray: 5,stroke:#2962FF
-    SRX320 -->|"ge-0/0/2 · irb.1"| V3B     
+  
 ```
 
 > **Note:** All IPs in this repo are illustrative. The 192.168.x.x subnets are RFC 1918 and safe to show as-is. ISP and cross-device addresses are anonymized.
