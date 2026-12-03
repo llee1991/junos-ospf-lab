@@ -3,10 +3,7 @@ Two SRX firewalls running OSPF, with three isolated lab segments behind the prim
 
 ## Topology
 ```mermaid
----
-config:
-  layout: fixed
----
+
 flowchart TB
     ISP["ISP<br>10.0.0.0/24"] --> SRX345["SRX345<br>10.255.0.1/30"]
     ISP ~~~ SRX320["SRX320<br>10.255.0.2/30"]
