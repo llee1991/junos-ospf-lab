@@ -5,12 +5,12 @@ Two SRX firewalls running OSPF, with three isolated lab segments behind the prim
 ```mermaid
 graph TD
     ISP["ISP<br>10.0.0.0/24"]
-    SRX345["SRX345<br>10.0.0.1"]
-    V1["192.168.1.0/24<br>(VLAN 1)"]
+    SRX345["SRX345<br>10.255.0.1/30"]
+    V1["192.168.1.0/24<br>Device w/ Default IP<br>(VLAN 1)"]
     V2["192.168.2.0/24<br>(VLAN 2)"]
     V3["192.168.3.0/24<br>(VLAN 3)"]
     P2P["10.255.0.0/30"]
-    SRX320["SRX320<br>10.255.0.2"]
+    SRX320["SRX320<br>10.255.0.2/30"]
     V2B["10.10.2.0/24<br>(VLAN 2)"]
     V3B["10.10.3.0/24<br>(VLAN 3)"]
 
