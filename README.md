@@ -45,9 +45,8 @@ reachability for administration.
 
 ## Files
 
-- `srx345/srx345.conf` — full config (passwords redacted)
-- `srx320/srx320.conf` — full config (passwords redacted)
-- `pc/routes.txt` — static routes on the management PC
+- `srx345/srx345.cfg` — full config (passwords redacted)
+- `srx320/srx320.cfg` — full config (passwords redacted)
 
 ## Requirements
 
