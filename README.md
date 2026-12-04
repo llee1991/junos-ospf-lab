@@ -20,6 +20,7 @@ reachability for administration.
 |------|------|------------|
 | SRX345 | Primary router — DHCP, security policies, OSPF | ISP uplink, 3× lab ports, OSPF link |
 | SRX320 | Secondary router — OSPF peer, VLAN gateway | OSPF link, 2× VLAN ports (via IRB) |
+| Target | 3x Raspberry Pi 3b+, 1x Control by Web (any), 1x Raspberry Pi 4B+ ||
 
 ## Lab Segments
 
