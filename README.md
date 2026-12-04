@@ -56,4 +56,17 @@ reachability for administration.
 - Run in an elevated PowerShell or CMD. The -p flag makes it persistent across reboots.
    - Required command to allow PC access to device(s) (anonymized):
    - HTTPS: route add 192.168.1.0 mask 255.255.255.0 10.0.0.1 -p
-   - RDP: route add 192.168.3.0 mask 255.255.255.0 10.0.0.1 -p   
+   - RDP: route add 192.168.3.0 mask 255.255.255.0 10.0.0.1 -p
+ 
+ - Pi configurations for RDP:
+   - xrdp can't create a second graphical session for the same user — it's a systemd limitation. ⁠
+
+   - Fix 1: Disable auto-login (most likely cause)
+     - On the Pi: sudo raspi-config
+       → System Options → S6 Auto Login → answer No to both questions → Reboot ⁠
+       - After reboot, the Pi console shows a login screen. ⁠ Don't log in there — just RDP in. ⁠
+
+   - Fix 2: If you need the console to stay logged in
+     - Create a separate user just for RDP:
+       - sudo adduser rdpuser
+       - sudo usermod -aG sudo,video,render rdpuser
