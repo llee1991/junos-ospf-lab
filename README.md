@@ -22,6 +22,8 @@ reachability for administration.
 | SRX320 | Secondary router — OSPF peer, VLAN gateway | OSPF link, 2× VLAN ports (via IRB) |
 | Targets | 3x Raspberry Pi 3b+, 1x Control by Web (any), 1x Raspberry Pi 4B+ | device local ETH |
 
+> **Note:** Target Pi IP's were manually configured x.x.x.10 respectively, Control by Web IP is standard default for this manufacture (192.168.1.2).
+
 ## Lab Segments
 
 | Segment | Gateway | Subnet | DHCP Range | Behind |
