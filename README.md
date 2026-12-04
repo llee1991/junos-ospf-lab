@@ -57,8 +57,8 @@ reachability for administration.
 ## Additional Setup
 - Run in an elevated PowerShell or CMD. The -p flag makes it persistent across reboots.
    - Required command to allow PC access to device(s) (anonymized):
-   - HTTPS: route add 192.168.1.0 mask 255.255.255.0 10.0.0.1 -p
-   - RDP: route add 192.168.3.0 mask 255.255.255.0 10.0.0.1 -p
+     - HTTPS: route add 192.168.1.0 mask 255.255.255.0 10.0.0.1 -p
+     - RDP: route add 192.168.3.0 mask 255.255.255.0 10.0.0.1 -p
  
  - Pi configurations for RDP:
    - xrdp can't create a second graphical session for the same user — it's a systemd limitation. ⁠
