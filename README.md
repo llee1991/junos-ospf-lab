@@ -9,8 +9,8 @@ specific targets, while the SRX boxes themselves retain full SSH/ping
 reachability for administration.
 
 ## Topology
-<img width="600" height="280" alt="SRX OSPF VLAN Network Architecture-2026-12-03-214402" src="https://github.com/user-attachments/assets/f9c3edb1-a82b-45b4-bdb0-ced4c67f7ddc" />
-<svg id="export-svg" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 1176.55126953125px;" viewBox="-13.58282470703125 46.04594802856445 1176.55126953125 547.7360229492188" role="graphics-document document" aria-roledescription="flowchart-v2">
+<img width="5882" height="2671" alt="image" src="https://github.com/user-attachments/assets/2585a822-fd95-4367-ac8c-8f3b4bd43165" />
+
 
 > **Note:** All IPs in this repo are illustrative. The 192.168.x.x subnets are RFC 1918 and safe to show as-is. ISP and cross-device addresses are anonymized.
 
