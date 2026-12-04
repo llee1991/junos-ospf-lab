@@ -39,9 +39,9 @@ reachability for administration.
 - OSPF area 0 between both SRX units
 - Per-port input filters on SRX345 lab ports (only .2–.10 + DHCP permitted)
 - Least-privilege security policies:
-  - Management PC: RDP to one Pi, HTTP/HTTPS to one device only
+  - Management PC: RDP to Pi 4B+, HTTP/HTTPS to Control by Web device
   - SRX boxes: full SSH/ping to all lab devices
-- DHCP on all lab segments (range .2–.10)   
+- DHCP on all SRX ports (range .2–.10)   
 
 ## Files
 
